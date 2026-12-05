@@ -351,7 +351,9 @@ class NumericCodec():
         '''
         span:float = x_max - x_min
         offset:float = x_min
-        return int((x_float - offset) * (float((1<<bits)-1))/span)
+        max_uint = (1 << bits) - 1
+        value = round((x_float - offset) * float(max_uint) / span)
+        return max(0, min(max_uint, value))
     
     @staticmethod
     def ConvertBytesToInt(bytes:bytearray, first_index:int, second_index:int, byteorder:Literal["little", "big"]='big'):
